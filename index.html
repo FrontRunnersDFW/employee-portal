@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FrontRunners — Employee Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #200230;
+      --cyan: #9BF8F4;
+      --pink: #F239F7;
+      --yellow: #FFF140;
+      --card-bg: rgba(155, 248, 244, 0.04);
+      --card-border: rgba(155, 248, 244, 0.15);
+      --card-hover-bg: rgba(155, 248, 244, 0.08);
+      --card-hover-border: rgba(155, 248, 244, 0.4);
+      --text-primary: #E8F4F8;
+      --text-muted: rgba(232, 244, 248, 0.55);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 40% at 50% -10%, rgba(242, 57, 247, 0.18) 0%, transparent 70%), radial-gradient(ellipse 60% 30% at 80% 100%, rgba(155, 248, 244, 0.10) 0%, transparent 70%), linear-gradient(180deg, #200230 0%, #150120 100%);
+      min-height: 100vh;
+      color: var(--text-primary);
+      font-family: 'Rajdhani', sans-serif;
+      padding-bottom: 60px;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .container { max-width: 560px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+    .header { text-align: center; padding: 52px 0 36px; }
+    .logo-hex { width: 64px; height: 64px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .logo-hex svg { filter: drop-shadow(0 0 12px rgba(155, 248, 244, 0.6)) drop-shadow(0 0 24px rgba(242, 57, 247, 0.3)); }
+    .brand-name { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: 0.18em; text-transform: uppercase; color: #ffffff; animation: glowPulse 4s ease-in-out infinite; margin-bottom: 4px; }
+    .brand-tagline { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cyan); opacity: 0.75; margin-bottom: 20px; }
+    .portal-label { display: inline-block; font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(155, 248, 244, 0.3); padding: 5px 16px; border-radius: 2px; background: rgba(155, 248, 244, 0.05); }
+    .divider { display: flex; align-items: center; gap: 10px; margin: 32px 0 20px; }
+    .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(155, 248, 244, 0.3), transparent); }
+    .divider-dot { width: 4px; height: 4px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 6px var(--cyan); }
+    .section { margin-bottom: 32px; }
+    .section-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--cyan); opacity: 0.65; margin-bottom: 12px; padding-left: 2px; }
+    .card { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 4px; text-decoration: none; color: inherit; margin-bottom: 6px; transition: all 0.2s ease; cursor: pointer; position: relative; overflow: hidden; }
+    .card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--cyan), var(--pink)); opacity: 0; transition: opacity 0.2s ease; }
+    .card:hover { background: var(--card-hover-bg); border-color: var(--card-hover-border); transform: translateX(2px); box-shadow: 0 0 20px rgba(155, 248, 244, 0.1), inset 0 0 20px rgba(155, 248, 244, 0.02); }
+    .card:hover::before { opacity: 1; }
+    .card-left { display: flex; flex-direction: column; gap: 2px; }
+    .card-title { font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.05em; color: var(--text-primary); }
+    .card-sub { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.05em; }
+    .card-right { display: flex; align-items: center; gap: 10px; }
+    .badge { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; white-space: nowrap; }
+    .badge-leaders { border: 1px solid rgba(255, 241, 64, 0.5); color: var(--yellow); background: rgba(255, 241, 64, 0.06); }
+    .badge-soon { border: 1px solid rgba(242, 57, 247, 0.4); color: var(--pink); background: rgba(242, 57, 247, 0.06); }
+    .badge-tracker { border: 1px solid rgba(255, 241, 64, 0.5); color: var(--yellow); background: rgba(255, 241, 64, 0.06); }
+    .card-arrow { font-size: 14px; color: var(--cyan); opacity: 0.5; transition: opacity 0.2s ease, transform 0.2s ease; }
+    .card:hover .card-arrow { opacity: 1; transform: translateX(3px); }
+    .card.dashboard { border-color: rgba(255, 241, 64, 0.12); background: rgba(255, 241, 64, 0.03); }
+    .card.dashboard:hover { border-color: rgba(255, 241, 64, 0.3); background: rgba(255, 241, 64, 0.06); box-shadow: 0 0 20px rgba(255, 241, 64, 0.08); }
+    .card.dashboard::before { background: linear-gradient(180deg, var(--yellow), var(--pink)); }
+    .card.dashboard .card-arrow { color: var(--yellow); }
+    .mgmt-toggle { background: none; border: none; cursor: pointer; width: 100%; text-align: left; padding: 0; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .mgmt-toggle .section-label { margin-bottom: 0; }
+    .toggle-icon { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--cyan); opacity: 0.5; }
+    .mgmt-cards { display: none; }
+    .mgmt-cards.open { display: block; }
+    .footer { text-align: center; padding-top: 40px; }
+    .footer-text { font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-muted); letter-spacing: 0.2em; }
+    .footer-dot { display: inline-block; margin: 0 8px; color: var(--cyan); opacity: 0.4; }
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 20px rgba(155,248,244,0.8), 0 0 40px rgba(155,248,244,0.4), 0 0 80px rgba(242,57,247,0.3); }
+      50% { text-shadow: 0 0 30px rgba(155,248,244,1), 0 0 60px rgba(155,248,244,0.6), 0 0 100px rgba(242,57,247,0.5); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-hex">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="32,4 58,18 58,46 32,60 6,46 6,18" stroke="#9BF8F4" stroke-width="1.5" fill="rgba(155,248,244,0.05)"/>
+          <path d="M20 26 L32 20 L44 26 L44 38 L32 44 L20 38 Z" stroke="#F239F7" stroke-width="1.2" fill="none"/>
+          <path d="M26 32 L32 22 L38 32 L32 42 Z" fill="rgba(155,248,244,0.2)" stroke="#9BF8F4" stroke-width="0.8"/>
+          <line x1="12" y1="30" x2="20" y2="30" stroke="#FFF140" stroke-width="1" opacity="0.6"/>
+          <line x1="12" y1="34" x2="18" y2="34" stroke="#FFF140" stroke-width="0.8" opacity="0.4"/>
+          <line x1="44" y1="30" x2="52" y2="30" stroke="#FFF140" stroke-width="1" opacity="0.6"/>
+          <line x1="46" y1="34" x2="52" y2="34" stroke="#FFF140" stroke-width="0.8" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="brand-name">RoadRunners</div>
+      <div class="brand-tagline">Fast or Free</div>
+      <div class="portal-label">Employee Portal &mdash; FrontRunners</div>
+    </header>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <section class="section">
+      <div class="section-label">Operations</div>
+      <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSce8BPfX3rk86I6NZdpdNY2-Fa1T3o80ekR4CrcupIsPEvX7A/viewform" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Maintenance Request</div><div class="card-sub">Submit equipment or facility issues</div></div>
+        <div class="card-right"><span class="card-arrow">&#8594;</span></div>
+      </a>
+      <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSdKNXR_h8HEd_AAqoh0kW1kz-AJUfL9mlu89omJ9F7wpbhOVQ/viewform" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Incident Report</div><div class="card-sub">Document workplace incidents</div></div>
+        <div class="card-right"><span class="card-arrow">&#8594;</span></div>
+      </a>
+      <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSf3hUZeWIgb2UzJhUfPdzxnVdKbWMgKAF1CMYhhFtVDO1Gqkg/viewform" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Accountability Tracker</div><div class="card-sub">Document team member violations &amp; incidents</div></div>
+        <div class="card-right"><span class="badge badge-leaders">Leaders Only</span><span class="card-arrow">&#8594;</span></div>
+      </a>
+      <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSc8fLaxNNAh4M9758fK3n3QiHWLGKFLUdQwtyGIgHlXSXscng/viewform" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Anonymous Feedback</div><div class="card-sub">Confidential &mdash; partners only</div></div>
+        <div class="card-right"><span class="card-arrow">&#8594;</span></div>
+      </a>
+    </section>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <section class="section">
+      <div class="section-label">Resources</div>
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Drink Recipes</div><div class="card-sub">Full menu build guides</div></div>
+        <div class="card-right"><span class="badge badge-soon">Coming Soon</span><span class="card-arrow">&#8594;</span></div>
+      </a>
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Employee Forms</div><div class="card-sub">W-4, I-9 &amp; more</div></div>
+        <div class="card-right"><span class="card-arrow">&#8594;</span></div>
+      </a>
+      <a class="card" href="#" target="_blank" rel="noopener">
+        <div class="card-left"><div class="card-title">Employee Handbook</div><div class="card-sub">Policies, standards &amp; expectations</div></div>
+        <div class="card-right"><span class="card-arrow">&#8594;</span></div>
+      </a>
+    </section>
+    <div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+    <section class="section">
+      <button class="mgmt-toggle" onclick="toggleMgmt()">
+        <span class="section-label" style="margin-bottom:0">Management</span>
+        <span class="toggle-icon" id="toggleIcon">[ + ]</span>
+      </button>
+      <div class="mgmt-cards" id="mgmtCards">
+        <a class="card dashboard" href="https://docs.google.com/spreadsheets/d/1dRx2HS96NOwxrycy0u7yKv7IlEl1Hx8H3JniPXCRLo0/edit#gid=32551437" target="_blank" rel="noopener">
+          <div class="card-left"><div class="card-title">Maintenance Request Tracker</div><div class="card-sub">Responses + Dashboard</div></div>
+          <div class="card-right"><span class="badge badge-tracker">Tracker</span><span class="card-arrow">&#8594;</span></div>
+        </a>
+        <a class="card dashboard" href="https://docs.google.com/spreadsheets/d/19ahze6f9JWY8VsFfFL_M0T6SiITlMlcg8jgdy61PV50/edit#gid=1252040232" target="_blank" rel="noopener">
+          <div class="card-left"><div class="card-title">Incident Report Tracker</div><div class="card-sub">Responses + Dashboard</div></div>
+          <div class="card-right"><span class="badge badge-tracker">Tracker</span><span class="card-arrow">&#8594;</span></div>
+        </a>
+        <a class="card dashboard" href="https://docs.google.com/spreadsheets/d/1T-6Smakl75XooqwKM0t7khti95YMXg1zYLEJklA588s/edit#gid=748971852" target="_blank" rel="noopener">
+          <div class="card-left"><div class="card-title">Anonymous Feedback Tracker</div><div class="card-sub">Responses + Dashboard</div></div>
+          <div class="card-right"><span class="badge badge-tracker">Tracker</span><span class="card-arrow">&#8594;</span></div>
+        </a>
+      </div>
+    </section>
+    <footer class="footer">
+      <p class="footer-text">FrontRunners <span class="footer-dot">&middot;</span> Fort Worth, TX</p>
+    </footer>
+  </div>
+  <script>
+    function toggleMgmt() {
+      var cards = document.getElementById('mgmtCards');
+      var icon = document.getElementById('toggleIcon');
+      var isOpen = cards.classList.contains('open');
+      cards.classList.toggle('open');
+      icon.textContent = isOpen ? '[ + ]' : '[ – ]';
+    }
+  </script>
+</body>
+</html>
